@@ -8,10 +8,12 @@ jobs:
   test:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
-        # Three modules used PEP 701 nested-quote f-strings and silently failed
-        # to parse below 3.12. The matrix is what catches that class of break.
-        python-version: ["3.9", "3.12"]
+        # Floor is 3.10 because requirements.txt pins numpy 2.1.2 (>=3.10).
+        # The low end matters: three modules used PEP 701 nested-quote
+        # f-strings and silently failed to parse on anything below 3.12.
+        python-version: ["3.10", "3.12"]
     steps:
       # Pinned by commit SHA: a tag is mutable and can be repointed by the action owner.
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5

@@ -16,7 +16,7 @@ fonttools==4.54.1
 idna==3.10
 isodate==0.7.2
 kiwisolver==1.4.7
-#matplotlib==3.9.2
+matplotlib==3.9.2
 #ymsal==1.31.0
 #ymsal-extensions==1.2.0
 numpy==2.1.2
