@@ -4,7 +4,6 @@ import matplotlib.pyplot as plt
 import sqlite3
 from datetime import datetime
 from reportlab.lib.pagesizes import A4, landscape
-from reportlab.pdfgen import canvas
 from reportlab.lib.units import inch
 from reportlab.platypus import SimpleDocTemplate, Table, TableStyle, Paragraph, Spacer, Image, PageBreak
 from reportlab.lib import colors
@@ -60,8 +59,6 @@ def plot_http_response_times(start_time, end_time, file_name):
     plt.figure(figsize=(15, 8))
     for host_id, group in filtered_http_df.groupby('Host_ID'):
         group = group.sort_values('timestamp')
-        num_data_points = len(group)
-        window_size = max(2, num_data_points // 2)
         group['smoothed_response_time'] = group['response_time'].rolling(window=5, min_periods=1).mean()
         plt.plot(group['timestamp'], group['smoothed_response_time'], marker='',
                  label=f"{group['Host_URL'].iloc[0]} (ID: {host_id})", linestyle='-', linewidth=1)
@@ -102,8 +99,6 @@ def plot_icmp_response_times(start_time, end_time, file_name):
     plt.figure(figsize=(15, 8))
     for host_id, group in filtered_icmp_df.groupby('Host_ID'):
         group = group.sort_values('timestamp')
-        num_data_points = len(group)
-        window_size = max(2, num_data_points // 2)
         group['smoothed_response_time'] = group['response_time'].rolling(window=5, min_periods=1).mean()
         plt.plot(group['timestamp'], group['smoothed_response_time'], marker='',
                  label=f"{group['Host_Address'].iloc[0]} (ID: {host_id})", linestyle='-', linewidth=1)

@@ -1,5 +1,4 @@
 import sqlite3,os
-from time import process_time_ns
 
 import pandas as pd
 from fpdf import FPDF
@@ -63,7 +62,7 @@ logs_df = logs_df[['sr_no', 'ip_address', 'total_requests', 'action', 'ruleGroup
 
 
 # Query for the violations table to calculate success rates
-violations_query = f"""
+violations_query = """
 SELECT violation_type,
        SUM(primary_status = 1) AS primary_violations,
        SUM(primary_status = 0) AS primary_success,
@@ -92,10 +91,10 @@ if not violations_df.empty and 'primary_success_rate' in violations_df.columns a
 
     # Plot both success rates, ensuring alignment by using the violation_type column as x-axis labels
     plt.bar( 'Primary(within 20 sec) ',violations_df['primary_success_rate'],
-            color='blue', alpha=1, width=0.4, align='center', label=f'Primary Success Rate: {round(violations_df['primary_success_rate'][0],2)}')
+            color='blue', alpha=1, width=0.4, align='center', label=f"Primary Success Rate: {round(violations_df['primary_success_rate'][0], 2)}")
 
     plt.bar( 'Extended (With in 10 min) ',violations_df['extended_success_rate'],
-            color='green', alpha=1, width=0.4, align='edge', label=f'Extended Success Rate: {round(violations_df['extended_success_rate'][0],2)}')
+            color='green', alpha=1, width=0.4, align='edge', label=f"Extended Success Rate: {round(violations_df['extended_success_rate'][0], 2)}")
 
     plt.xlabel("Violation Type")
     plt.ylabel("Success Rate (%)")

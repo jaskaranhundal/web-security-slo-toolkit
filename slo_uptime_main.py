@@ -1,9 +1,5 @@
 import sqlite3
-from time import process_time_ns
 
-import requests
-from numpy.matlib import empty
-from ping3 import ping
 from datetime import datetime
 import time
 import json

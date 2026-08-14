@@ -98,14 +98,11 @@ def fetch_and_store_logs():
         logging.info("Log fetch and store operation completed successfully.")
 
     except ResourceNotFoundError as e:
-        logging.error("ResourceNotFoundError: Check the workspace ID and the query syntax.")
-        #logging.debug(f"Error details: {e}")
+        logging.error("ResourceNotFoundError: check the workspace ID and query syntax: %s", e)
     except HttpResponseError as e:
-        logging.error("HttpResponseError: An error occurred with the Azure API request.")
-        #logging.debug(f"Error details: {e}")
-    except Exception as e:
-        logging.error("An unexpected error occurred.")
-        #logging.debug(f"Error details: {e}", exc_info=True)
+        logging.error("HttpResponseError from the Azure API request: %s", e)
+    except Exception:
+        logging.exception("An unexpected error occurred.")
 
 
 if __name__ == "__main__":

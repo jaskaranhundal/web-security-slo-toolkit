@@ -1,12 +1,8 @@
 import sqlite3
 import logging
 import time
-from asyncio import timeout
 from datetime import datetime, timedelta
-from fileinput import filename
 
-from PIL.ImtImagePlugin import field
-from requests.utils import select_proxy
 
 logging.basicConfig(filename='uptime_slo.log', level=logging.INFO,format='%(asctime)s - %(levelname)s - %(message)s')
 
