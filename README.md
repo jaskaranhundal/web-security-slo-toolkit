@@ -1,4 +1,4 @@
-# SLO_project
+# web-security-slo-toolkit
 
 Security reliability monitoring toolkit that combines uptime checks, encryption posture checks, HTTP security header checks, and WAF/DDoS-oriented reporting.
 
@@ -19,8 +19,8 @@ Flow summary:
 
 ## Setup
 ```bash
-git clone git@github.com:jaskaranhundal/SLO_project.git
-cd SLO_project
+git clone git@github.com:jaskaranhundal/web-security-slo-toolkit.git
+cd web-security-slo-toolkit
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
@@ -37,6 +37,11 @@ python3 main.py
 All scripts have completed.
 ```
 
+## Origin
+Built in 2024 as a university project and kept as a working reference for
+service-level and control-effectiveness reporting. The 2026 pass added CI,
+tests, and fixed three modules that did not parse below Python 3.12.
+
 ## Limitations
 - Report workflows are script-driven and require environment-specific tuning.
 - Some scripts assume accessible target endpoints and local dependencies.
@@ -44,6 +49,5 @@ All scripts have completed.
 
 ## Roadmap
 - Add a single config file for target scope and thresholds.
-- Add CI validation for report generation and script linting.
 - Add structured output mode (JSON/CSV) for SIEM or dashboard ingestion.
 - Add containerized execution profile for portable runs.

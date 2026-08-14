@@ -203,7 +203,8 @@ def pri_violation_check(url,pri_vio_code,missing_headers):
             c.execute("update http_header_violation_active set addi_violation = ? where url =?",
                       (def_val_1, url))
             conn.commit()
-            logging.error(f'Additional violation: active for URL {url}. More then 2 headers are missing as - {', '.join(missing_headers)} and SSL grade  is lower then A.')
+            missing_list = ', '.join(missing_headers)
+            logging.error(f'Additional violation: active for URL {url}. More then 2 headers are missing as - {missing_list} and SSL grade  is lower then A.')
 
         else:
             if cur_active_vio[6] == 1:
@@ -221,14 +222,6 @@ def pri_violation_check(url,pri_vio_code,missing_headers):
 
 # Function to check security headers for each URL
 def check_security_headers():
-    headers_to_check = {
-        'strict-transport-security',
-        'content-security-policy',
-        'x-content-type-options',
-        'x-xss-protection',
-        'x-frame-options'
-    }
-
     while True:
         conn = sqlite3.connect('monitoring.db')
         cursor = conn.cursor()
@@ -249,7 +242,7 @@ def check_security_headers():
 
                 fs_results = check_forward_secrecy(analysis_data)
 
-                if fs_results[0] >= 1:
+                if fs_results[0] is not None and fs_results[0] >= 1:
                     fs = 1
                     binary_code[3] = 1
                 else:

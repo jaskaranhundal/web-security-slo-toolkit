@@ -1,0 +1,30 @@
+name: CI
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # Floor is 3.10 because requirements.txt pins numpy 2.1.2 (>=3.10).
+        # The low end matters: three modules used PEP 701 nested-quote
+        # f-strings and silently failed to parse on anything below 3.12.
+        python-version: ["3.10", "3.12"]
+    steps:
+      # Pinned by commit SHA: a tag is mutable and can be repointed by the action owner.
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: install
+        run: pip install -r requirements.txt pytest pyflakes
+      - name: syntax check every module
+        run: python -m compileall -q .
+      - name: lint
+        run: python -m pyflakes *.py tests/*.py
+      - name: tests
+        run: python -m pytest tests/ -q

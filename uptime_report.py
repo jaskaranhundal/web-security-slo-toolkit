@@ -85,9 +85,6 @@ def plot_http_response_times(start_time, end_time):
         # Sort the group by timestamp to ensure proper plotting
         group = group.sort_values('timestamp')
 
-        # Determine the moving average window size dynamically
-        num_data_points = len(group)
-        window_size = max(2, num_data_points // 2)  # Minimum of 2 to avoid division by zero
 
         # Calculate moving average
         group['smoothed_response_time'] = group['response_time'].rolling(window=5, min_periods=1).mean()
@@ -184,10 +181,6 @@ else:
     for host_id, group in filtered_icmp_df.groupby('Host_ID'):
         # Sort the group by timestamp to ensure proper plotting
         group = group.sort_values('timestamp')
-
-        # Determine the moving average window size dynamically
-        num_data_points = len(group)
-        window_size = max(2, num_data_points // 2)  # Minimum of 2 to avoid division by zero
 
         # Calculate moving average
         group['smoothed_response_time'] = group['response_time'].rolling(window=5, min_periods=1).mean()

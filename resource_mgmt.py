@@ -1,6 +1,5 @@
 import sqlite3
 import re
-import socket
 
 
 def init_db():
@@ -96,10 +95,10 @@ def add_http_component():
 
     # Build the base URL
     if (protocol == "" or protocol=="https" or protocol=="443" or protocol=="HTTPS" ):
-        base_url = f"{"https"}://{domain}"
+        base_url = f"https://{domain}"
         protocol="https"
     elif (protocol == "80" or protocol=="http" or protocol=="HTTP" ):
-        base_url = f"{"http"}://{domain}"
+        base_url = f"http://{domain}"
         protocol = "http"
 
 
