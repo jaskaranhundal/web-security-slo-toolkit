@@ -1,8 +1,12 @@
-.azure
-.venv
-.env
+.idea/
+.vscode/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Generated at runtime: scan databases, logs and report PDFs
 *.db
 *.log
-test.py
-monitoring.db
-monitoring.db
+SLO_*_Report_*.pdf
+SLO_*_report_*.pdf
